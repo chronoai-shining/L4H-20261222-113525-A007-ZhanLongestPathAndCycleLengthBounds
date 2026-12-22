@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a detour $P$ and a cummerbund $C$, and let $p = e(P)$ and $c = e(C)$.",
+      "id": "objects",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → ZhanLongest.IsKConnected G k →\n    ∀ (a b v : V) (P : G.Walk a b) (C : G.Walk v v),\n      ZhanLongest.IsDetour P → ZhanLongest.IsCummerbund C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We have $p \\ge c - 1$ by opening $C$ at an edge.",
+      "id": "path-bound",
+      "lean_fragment": "C.length ≤ P.length + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also $c \\ge k + 1$.",
+      "id": "cycle-bound",
+      "lean_fragment": "k + 1 ≤ C.length",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2556bfe30423405a18d7a319224e1393c9510806",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records both bounds, with walk length counting edges.",
+      "credit": "Stated and proved by Xingzhi Zhan in arXiv preprint 2612.14683, version 1.",
+      "motivation": "How long must a longest path and a longest cycle be, relative to each other and to the connectivity?",
+      "statement": "For every integer $k\\ge 2$, if $P$ is a longest path and $C$ a longest cycle in a finite simple $k$-connected graph, then the number of edges of $P$ is at least the number of edges of $C$ minus one, and $C$ has at least $k+1$ edges.",
+      "title": "Length bounds for a longest path and a longest cycle in a highly connected graph"
+    },
+    "zh": {
+      "contribution": "Lean 命题陈述这两个界，其中途径的长度按边数计算。",
+      "credit": "由詹兴致在 arXiv 预印本 2612.14683 第一版中陈述并证明。",
+      "motivation": "最长路与最长圈的长度相互之间以及相对于连通度至少是多少？",
+      "statement": "对每个整数 $k\\ge 2$，若 $P$ 是有限简单 $k$ 连通图中的最长路，$C$ 是其中的最长圈，则 $P$ 的边数不少于 $C$ 的边数减一，且 $C$ 至少有 $k+1$ 条边。",
+      "title": "高连通图中最长路与最长圈的长度界"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A007-ZhanLongestPathAndCycleLengthBounds",
+  "review_scope": {
+    "boundary_cases": "The complete graph on $k+1$ vertices attains both bounds: its longest cycle has $k+1$ edges and its longest path has $k$ edges.",
+    "correspondence": {
+      "conclusion": "For every integer $k\\ge 2$, if $P$ is a longest path and $C$ a longest cycle in a finite simple $k$-connected graph, then the number of edges of $P$ is at least the number of edges of $C$ minus one, and $C$ has at least $k+1$ edges.",
+      "correspondence": "The source writes $e(P)$ and $e(C)$ for the numbers of edges, which are the walk lengths in Lean. The first inequality is rewritten without subtraction on natural numbers.",
+      "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets.",
+      "hypotheses": "The graph is any finite simple graph, and the connectivity parameter is at least two. Decidable equality on vertices is not needed for these bounds.",
+      "reviewer": "site-review-t6e5XDrFR9QsNnjP0kCiQ82BeUy0Kk3FEAAYD5u_GAA",
+      "scope": "Both length bounds of the opening paragraph of Section 2. The justification of the second bound in the following sentences is part of their proof.",
+      "source_statement": "Fix a detour $P$ and a cummerbund $C$, and let $p = e(P)$ and $c = e(C)$. We have $p \\ge c - 1$ by opening $C$ at an edge. Also $c \\ge k + 1$."
+    },
+    "dependencies": "Uses Mathlib simple graphs, walks, paths, cycles, induced subgraphs and connectivity. Vertex connectivity is defined locally.",
+    "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+    "nonvacuity": "The complete graph on $k+1$ vertices is $k$-connected and has a longest path and a longest cycle, so the hypotheses hold for every $k\\ge 2$.",
+    "preparer": "site-publication-2556bfe30423405a18d7a319224e1393c9510806",
+    "reviewer": "site-review-t6e5XDrFR9QsNnjP0kCiQ82BeUy0Kk3FEAAYD5u_GAA",
+    "source_sha256": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52",
+    "target_digest": "1cfba459f89f19f65ed6e52e635be8e4ff3bce4e6a3a997335cfac8bba322f6c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 2, lengths of the detour and the cummerbund, page 2",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan states and proves both bounds at the start of the proof of Theorem 1 in arXiv preprint 2612.14683, version 1. The second bound is the classical observation that the endpoint of a longest path has all its neighbours on the path.",
+    "revision": "2556bfe30423405a18d7a319224e1393c9510806",
+    "sha256": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52"
+  },
+  "source_digest": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52",
+  "sources": {
+    "README.md": {
+      "sha256": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\n/-- A finite simple graph is `k`-connected when it has more than `k` vertices and stays\nconnected after deleting any set of fewer than `k` vertices. -/\ndef ZhanLongest.IsKConnected {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  k < Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce ((↑S : Set V)ᶜ)).Connected\n\n/-- A detour is a path whose length is maximum among all paths of the graph. -/\ndef ZhanLongest.IsDetour {V : Type} {G : SimpleGraph V} {a b : V} (P : G.Walk a b) : Prop :=\n  P.IsPath ∧ ∀ (c d : V) (Q : G.Walk c d), Q.IsPath → Q.length ≤ P.length\n\n/-- A cummerbund is a cycle whose length is maximum among all cycles of the graph. -/\ndef ZhanLongest.IsCummerbund {V : Type} {G : SimpleGraph V} {v : V} (C : G.Walk v v) : Prop :=\n  C.IsCycle ∧ ∀ (u : V) (D : G.Walk u u), D.IsCycle → D.length ≤ C.length\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → ZhanLongest.IsKConnected G k →\n    ∀ (a b v : V) (P : G.Walk a b) (C : G.Walk v v),\n      ZhanLongest.IsDetour P → ZhanLongest.IsCummerbund C →\n      C.length ≤ P.length + 1 ∧ k + 1 ≤ C.length\n",
+    "state": "preparing",
+    "target_digest": "1cfba459f89f19f65ed6e52e635be8e4ff3bce4e6a3a997335cfac8bba322f6c"
+  },
+  "target_id": "proposition"
+}
