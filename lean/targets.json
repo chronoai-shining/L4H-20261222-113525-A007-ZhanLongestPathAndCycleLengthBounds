@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1cfba459f89f19f65ed6e52e635be8e4ff3bce4e6a3a997335cfac8bba322f6c",
-      "source": {
-        "revision": "2556bfe30423405a18d7a319224e1393c9510806",
-        "path": "README.md",
-        "sha256": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 2, lengths of the detour and the cummerbund, page 2",
-        "prior_credit": "Xingzhi Zhan states and proves both bounds at the start of the proof of Theorem 1 in arXiv preprint 2612.14683, version 1. The second bound is the classical observation that the endpoint of a longest path has all its neighbours on the path."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, if $P$ is a longest path and $C$ a longest cycle in a finite simple $k$-connected graph, then the number of edges of $P$ is at least the number of edges of $C$ minus one, and $C$ has at least $k+1$ edges.",
@@ -35,7 +23,43 @@
           "title": "高连通图中最长路与最长圈的长度界",
           "value": "这两个界是主要证明的第一步，也是关于最长路与最长圈的可复用引理。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The complete graph on $k+1$ vertices attains both bounds: its longest cycle has $k+1$ edges and its longest path has $k$ edges.",
+        "correspondence": {
+          "conclusion": "For every integer $k\\ge 2$, if $P$ is a longest path and $C$ a longest cycle in a finite simple $k$-connected graph, then the number of edges of $P$ is at least the number of edges of $C$ minus one, and $C$ has at least $k+1$ edges.",
+          "correspondence": "The source writes $e(P)$ and $e(C)$ for the numbers of edges, which are the walk lengths in Lean. The first inequality is rewritten without subtraction on natural numbers.",
+          "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets.",
+          "hypotheses": "The graph is any finite simple graph, and the connectivity parameter is at least two. Decidable equality on vertices is not needed for these bounds.",
+          "reviewer": "site-review-t6e5XDrFR9QsNnjP0kCiQ82BeUy0Kk3FEAAYD5u_GAA",
+          "scope": "Both length bounds of the opening paragraph of Section 2. The justification of the second bound in the following sentences is part of their proof.",
+          "source_statement": "Fix a detour $P$ and a cummerbund $C$, and let $p = e(P)$ and $c = e(C)$. We have $p \\ge c - 1$ by opening $C$ at an edge. Also $c \\ge k + 1$."
+        },
+        "dependencies": "Uses Mathlib simple graphs, walks, paths, cycles, induced subgraphs and connectivity. Vertex connectivity is defined locally.",
+        "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+        "evidence": {
+          "audit_sha256": "1f2b4f85c7e50a2e91fcabb11c528c61daa7c26c6d4cd6594dcd1c64cd07bfa6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57ec0674d38fafcf14058323c9ef30e4bbc1185c5355d74605fbf69c942ba846"
+        },
+        "nonvacuity": "The complete graph on $k+1$ vertices is $k$-connected and has a longest path and a longest cycle, so the hypotheses hold for every $k\\ge 2$.",
+        "preparer": "site-publication-2556bfe30423405a18d7a319224e1393c9510806",
+        "reviewer": "site-review-t6e5XDrFR9QsNnjP0kCiQ82BeUy0Kk3FEAAYD5u_GAA",
+        "source_sha256": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52",
+        "target_digest": "1cfba459f89f19f65ed6e52e635be8e4ff3bce4e6a3a997335cfac8bba322f6c"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, lengths of the detour and the cummerbund, page 2",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan states and proves both bounds at the start of the proof of Theorem 1 in arXiv preprint 2612.14683, version 1. The second bound is the classical observation that the endpoint of a longest path has all its neighbours on the path.",
+        "revision": "2556bfe30423405a18d7a319224e1393c9510806",
+        "sha256": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52"
+      },
+      "state": "ready",
+      "target_digest": "1cfba459f89f19f65ed6e52e635be8e4ff3bce4e6a3a997335cfac8bba322f6c"
     }
   }
 }

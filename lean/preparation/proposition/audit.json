@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The triangle at two attains equality in both length estimates.",
+      "clause": "objects",
+      "conclusion": "The cycle has at least k plus one edges and at most one more edge than the longest path.",
+      "definitions": "Path and cycle lengths count edges rather than distinct support vertices.",
+      "dependencies": "Opening one edge and closing a path at the last neighbor justify the two inequalities.",
+      "hypotheses": "The graph has more than k vertices and remains connected after each deletion of fewer than k vertices.",
+      "nonvacuity": "Complete graphs on k plus one vertices supply both extremal objects.",
+      "quantifiers": "All finite simple graphs and every integer k at least two are included.",
+      "scope_and_credit": "Both estimates are in the opening paragraph of Section 2 before any small-intersection hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle at two attains equality in both length estimates.",
+      "clause": "path-bound",
+      "conclusion": "The cycle has at least k plus one edges and at most one more edge than the longest path.",
+      "definitions": "Path and cycle lengths count edges rather than distinct support vertices.",
+      "dependencies": "Opening one edge and closing a path at the last neighbor justify the two inequalities.",
+      "hypotheses": "The graph has more than k vertices and remains connected after each deletion of fewer than k vertices.",
+      "nonvacuity": "Complete graphs on k plus one vertices supply both extremal objects.",
+      "quantifiers": "All finite simple graphs and every integer k at least two are included.",
+      "scope_and_credit": "Both estimates are in the opening paragraph of Section 2 before any small-intersection hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle at two attains equality in both length estimates.",
+      "clause": "cycle-bound",
+      "conclusion": "The cycle has at least k plus one edges and at most one more edge than the longest path.",
+      "definitions": "Path and cycle lengths count edges rather than distinct support vertices.",
+      "dependencies": "Opening one edge and closing a path at the last neighbor justify the two inequalities.",
+      "hypotheses": "The graph has more than k vertices and remains connected after each deletion of fewer than k vertices.",
+      "nonvacuity": "Complete graphs on k plus one vertices supply both extremal objects.",
+      "quantifiers": "All finite simple graphs and every integer k at least two are included.",
+      "scope_and_credit": "Both estimates are in the opening paragraph of Section 2 before any small-intersection hypothesis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57ec0674d38fafcf14058323c9ef30e4bbc1185c5355d74605fbf69c942ba846",
+  "repository": "lean4human/L4H-20261222-113525-A007-ZhanLongestPathAndCycleLengthBounds",
+  "reviewer_operation": "site-review-t6e5XDrFR9QsNnjP0kCiQ82BeUy0Kk3FEAAYD5u_GAA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All finite simple graphs and every integer k at least two are included. Path and cycle lengths count edges rather than distinct support vertices. The graph has more than k vertices and remains connected after each deletion of fewer than k vertices. The cycle has at least k plus one edges and at most one more edge than the longest path.",
+  "source_digest": "05796c7b4b35bc4771cf7d92b689d5961fc05bdf74d54991f552ecd55676be52",
+  "target_id": "proposition"
+}
